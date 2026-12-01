@@ -1,5 +1,6 @@
-﻿@using WebApplication2.Entites
-@model Plane
+﻿
+@using WebApplication2.ModelViews.plane
+@model UpdatplanViewModel
 
 <div class="page-head">
     <div>
@@ -46,4 +47,6 @@
     <div asp-validation-summary="ModelOnly"></div>
 </form>
 
-
+@section jquaryy{
+    <partial name="_ValidationScriptsPartial" />
+}

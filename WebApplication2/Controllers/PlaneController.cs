@@ -1,78 +1,52 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Numerics;
 using WebApplication2.Dbcontext;
-using WebApplication2.Entites;
+using WebApplication2.ModelViews;
+using WebApplication2.ModelViews.plane;
 using WebApplication2.reposetaries.interfaces;
+using WebApplication2.Service.Intefaces;
 using Plane = WebApplication2.Entites.Plane;
 
 namespace WebApplication2.Controllers
 {
     public class PlaneController: Controller
     {
-       private Iplan _planrepo;
-        private IMembershiprepocs _membershiprepo;
       
-        public PlaneController(Iplan planrepo,IMembershiprepocs membershiprepo)
+        private IplaneSevice _planesevice;
+        public PlaneController(IplaneSevice planeservice)
         {
-            _planrepo = planrepo;
-            _membershiprepo = membershiprepo;
+            _planesevice = planeservice;
         }
-
         public async Task<IActionResult> Index(CancellationToken ct)
         {
 
-            var plans= await _planrepo.GetPlanesAsync(ct);
-            return View( plans);
+            var  planviewmodel= await _planesevice.GetPlanesAsync(ct);
+            return View( planviewmodel);
         }
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id,CancellationToken ct)
         {
-            var plan= await _planrepo.GetPlanebyidasync(id,ct);
 
-            if(plan==null | plan.IsActive == false)
+
+
+            var plan =await _planesevice.EditForm(id, ct);
+            if (plan == null)
             {
                 TempData["Erorr Message"] = "plan cant be Edited";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
-
-            var membership=await _membershiprepo.inMembership(plan=>plan.Id==id & plan.EndDate>DateTime.Now,ct);
-
-            if (membership)
-            {
-                TempData["Erorr Message"] = "plan has membership";
-                return RedirectToAction("Index");
-            }
-
-           
-
             return View(plan);
 
         }
+
         [HttpPost]
-        public async Task<IActionResult> Edit(Plane plane, CancellationToken ct)
+        public async Task<IActionResult> Edit([FromRoute]int id,UpdatplanViewModel plane, CancellationToken ct)
         {
             if (!ModelState.IsValid) return View(plane);
-            var plan = await _planrepo.GetPlanebyidasync(plane.Id, ct);
-            if (plan == null | plan.IsActive == false)
-            {
-                TempData["Erorr Message"] = "plan cant be Edited";
-                return RedirectToAction("Index");
-            }
 
-            var membership = await _membershiprepo.inMembership(plan => plan.Id == plan.Id & plan.EndDate > DateTime.Now, ct);
-
-            if (membership)
-            {
-                TempData["Erorr Message"] = "plan has membership";
-                return RedirectToAction("Index");
-            }
-
-            plan.DurationDays = plane.DurationDays;
-            plan.Description = plane.Description;
-            plan.Price = plane.Price;
-
-            if(await _planrepo.UpdateasAsync(ct)==0)
+            
+            if(! await _planesevice.EditForm(id, plane, ct))
             {
                 TempData["Erorr Message"] = "plan cant be Edited";
                 return RedirectToAction("Index");
@@ -80,6 +54,18 @@ namespace WebApplication2.Controllers
 
             return RedirectToAction("Index");
 
+        }
+
+     public async  Task<IActionResult>  activateandDeactivate(int id,CancellationToken ct)
+        {
+            if(await _planesevice.activaeandDeactivate(id,ct))
+            {
+
+                return RedirectToAction(nameof(Index));
+            }
+            TempData["Erorr Message"] = "plan cant be Activated or deactivate";
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

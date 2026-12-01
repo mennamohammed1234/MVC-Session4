@@ -18,6 +18,6 @@ namespace WebApplication2.Dbcontext
        public DbSet<Entites.Plane> planes {  get; set; }
        public DbSet<Entites.Membership> Membership { get; set; }
        public DbSet<Entites.Session> sessions { get; set; }
-
+        public DbSet<Entites.Member> Members { get; set; }
     }
 }

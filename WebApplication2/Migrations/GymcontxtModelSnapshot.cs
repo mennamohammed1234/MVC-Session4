@@ -89,9 +89,9 @@ namespace WebApplication2.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Member", t =>
+                    b.ToTable("Members", t =>
                         {
-                            t.HasCheckConstraint("formEmail", "Email like '_%@_._%' ");
+                            t.HasCheckConstraint("formEmail", "Email like '_%@_%._%' ");
 
                             t.HasCheckConstraint("format_phone", "LEN(phone)=11 and (phone  like '010%' or phone like '011%' or phone like '012%'  ) ");
                         });
@@ -292,7 +292,7 @@ namespace WebApplication2.Migrations
 
                     b.ToTable("Trainer", t =>
                         {
-                            t.HasCheckConstraint("formEmail", "Email like '_%@_._%' ")
+                            t.HasCheckConstraint("formEmail", "Email like '_%@_%._%' ")
                                 .HasName("formEmail1");
 
                             t.HasCheckConstraint("format_phone", "LEN(phone)=11 and (phone  like '010%' or phone like '011%' or phone like '012%'  ) ")

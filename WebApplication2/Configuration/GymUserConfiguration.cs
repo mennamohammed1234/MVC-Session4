@@ -15,7 +15,7 @@ namespace WebApplication2.Configuration
             builder.Property(e => e.Email).HasColumnType("varchar").HasMaxLength(100);
             builder.HasIndex(e => e.Email).IsUnique();
             builder.ToTable(e =>
-            e.HasCheckConstraint("formEmail", "Email like '_%@_._%' ")
+            e.HasCheckConstraint("formEmail", "Email like '_%@_%._%' ")
             );
 
             builder.Property(e => e.Phone).HasColumnType("varchar").HasMaxLength(11);

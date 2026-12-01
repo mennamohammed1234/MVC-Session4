@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using WebApplication2.Dbcontext;
 using WebApplication2.reposetaries.clacces;
 using WebApplication2.reposetaries.interfaces;
+using WebApplication2.Service.clacss;
+using WebApplication2.Service.Intefaces;
 
 namespace WebApplication2
 {
@@ -16,6 +18,11 @@ namespace WebApplication2
             builder.Services.AddDbContext<Gymcontxt>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<Iplan, Plan>();
             builder.Services.AddScoped<IMembershiprepocs, Membershiprepo>();
+            builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+
+            builder.Services.AddScoped<IplaneSevice, PlaneService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(config => config.AddProfile(new Profils.Profile()));
 
 
             var app = builder.Build();
