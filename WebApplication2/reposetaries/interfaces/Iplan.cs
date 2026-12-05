@@ -2,10 +2,9 @@
 
 namespace WebApplication2.reposetaries.interfaces
 {
-    public interface Iplan
+    public interface Iplan:IGenaricReposatory<Plane>
     {
-        Task<IEnumerable<Plane>> GetPlanesAsync(CancellationToken ct=default);
-        Task<Plane> GetPlanebyidasync(int id, CancellationToken ct=default);
-        Task<int> UpdateasAsync(CancellationToken ct);
+     
+      
     }
 }

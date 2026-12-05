@@ -18,11 +18,18 @@ namespace WebApplication2
             builder.Services.AddDbContext<Gymcontxt>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<Iplan, Plan>();
             builder.Services.AddScoped<IMembershiprepocs, Membershiprepo>();
+            builder.Services.AddScoped<ITrainerRepo, TrainerRepo>();
             builder.Services.AddScoped<IMemberRepo, MemberRepo>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
 
             builder.Services.AddScoped<IplaneSevice, PlaneService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddScoped<ITrainerService, TrainerServic>();
+
             builder.Services.AddAutoMapper(config => config.AddProfile(new Profils.Profile()));
+
+            builder.Services.AddScoped(typeof(IGenaricReposatory<>), typeof(GenaricReposatory<>));
 
 
             var app = builder.Build();

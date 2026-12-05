@@ -3,10 +3,11 @@ using WebApplication2.Entites;
 
 namespace WebApplication2.reposetaries.interfaces
 {
-    public interface IMemberRepo
+    public interface IMemberRepo:IGenaricReposatory<Member>
     {
-        Task<IEnumerable<Member>> getAllmembersAsync(bool Tracked = false, CancellationToken ct=default);
-        Task<Member> getmemberAsync(Expression<Func<Member, bool>> prediction, CancellationToken ct);
-       
+
+        public Task<Member?> getmemberdetailAsync(Expression<Func<Member, bool>> prediction, CancellationToken ct);
+
+
     }
 }

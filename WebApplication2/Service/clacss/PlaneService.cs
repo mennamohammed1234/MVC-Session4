@@ -18,7 +18,7 @@ namespace WebApplication2.Service.clacss
 
         public async Task<bool>  activaeandDeactivate(int id, CancellationToken ct)
         {
-           var plan= await _planrepo.GetPlanebyidasync(id,ct);
+           var plan= await _planrepo.Getbyidasync(id,ct);
             if (plan == null )
             {
 
@@ -39,7 +39,7 @@ namespace WebApplication2.Service.clacss
 
         public async Task<UpdatplanViewModel?>  EditForm(int id, CancellationToken ct)
         {
-            var plan = await _planrepo.GetPlanebyidasync(id, ct);
+            var plan = await _planrepo.Getbyidasync(id, ct);
 
             if (plan == null | plan.IsActive == false)
             {
@@ -67,7 +67,7 @@ namespace WebApplication2.Service.clacss
 
         public async Task<bool> EditForm(int id,  UpdatplanViewModel planeView, CancellationToken ct)
         {
-            var plan = await _planrepo.GetPlanebyidasync(id, ct);
+            var plan = await _planrepo.Getbyidasync(id, ct);
             if (plan == null | plan.IsActive == false)
             {
                 return false;
@@ -91,7 +91,7 @@ namespace WebApplication2.Service.clacss
 
         public async Task<IEnumerable<PlaneViewModel>> GetPlanesAsync(CancellationToken ct)
         {
-            var plans=await _planrepo.GetPlanesAsync(ct);
+            var plans=await _planrepo.GetAllAsync(ct:ct);
             var planviewmodel = plans.Select(p => new PlaneViewModel()
             {
                 Id = p.Id,
